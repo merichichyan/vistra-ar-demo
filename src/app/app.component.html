@@ -1,0 +1,104 @@
+<div class="site-shell">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">V</span><span>VISTRA</span></a>
+    <nav class="desktop-nav"><a class="nav-link active" href="#discover">Discover</a><a class="nav-link" href="#collections">Collections</a><a class="nav-link" href="#story">Our vision</a></nav>
+    <div class="top-actions">
+      <div class="bag-indicator" aria-label="Shopping bag">Bag <b>{{ cartCount() }}</b></div>
+      <a class="account-link" href="#collections">Explore store <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A NEW DIMENSION OF SHOPPING</div>
+        <h1>Make room<br>for <span>possibility.</span></h1>
+        <p class="hero-description">Discover pieces you love. Picture them in your space. Bring your vision to life before you buy.</p>
+        <div class="hero-cta"><a class="button button-primary" href="#collections">Explore collection <span>↗</span></a><a class="button button-quiet" href="#story">Discover VISTRA <span>↘</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>A</span><span>M</span><span>J</span></div><div><strong>Design your space, your way</strong><small>Thoughtful pieces. Better decisions.</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image-wrap"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=90" alt="Modern living room with warm neutral furniture"><div class="image-shade"></div><div class="image-caption"><span>THE ART OF LIVING</span><strong>Spaces that feel like you.</strong></div></div>
+        <div class="glass-note note-top"><span class="note-icon">✧</span><div><small>YOUR SPACE, REIMAGINED</small><strong>See it before you choose.</strong></div></div>
+        <div class="glass-note note-bottom"><span class="pulse-dot"></span><div><small>VISTRA EXPERIENCE</small><strong>Imagine. Place. Experience.</strong></div></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      </div>
+      <div class="hero-scroll"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="intro-strip" id="story"><div class="strip-label">THE VISTRA APPROACH</div><p>Shopping should feel less like guessing<br>and more like <em>knowing.</em></p><div class="strip-side">A more intuitive way<br>to find your next favourite.</div></section>
+
+    <section class="collection-section" id="collections">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> CURATED FOR YOUR SPACE</div><h2>Find your <span>next piece.</span></h2></div><p>Explore the collection and open a product<br>to try its 3D model in your space.</p></div>
+      <div class="shop-toolbar">
+        <div class="category-tabs">@for (category of categories; track category) { <button class="category-tab" [class.selected]="activeCategory() === category" (click)="selectCategory(category)">{{ category }}</button> }</div>
+        <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="Search pieces..." (input)="onSearch($event)"></label>
+      </div>
+      <div class="product-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <article class="product-card">
+            <button class="product-image" (click)="openProduct(product)" [attr.aria-label]="'View ' + product.name">
+              <img [src]="product.image" [alt]="product.name" loading="lazy">
+              @if (product.tag) { <span class="product-tag">{{ product.tag }}</span> }
+              <span class="quick-view">Quick view <b>↗</b></span>
+            </button>
+            <div class="product-info"><div><span class="product-category">{{ product.category }}</span><h3>{{ product.name }}</h3></div><strong class="price">\${{ product.price | number:'1.0-0' }}</strong></div>
+            <button class="text-action" (click)="openProduct(product)">Discover piece <span>→</span></button>
+          </article>
+        } @empty { <div class="empty-state">No pieces found. Try another search or category.</div> }
+      </div>
+    </section>
+
+    <section class="experience-banner"><div class="banner-glow"></div><div class="banner-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> TRY IT IN YOUR SPACE</div><h2>Don't just imagine.<br><span>See it there.</span></h2><p>Open a product and launch an immersive AR preview on a compatible phone. Place the 3D object in your room before you decide.</p><a class="button button-light" href="#collections">Choose a product <span>↗</span></a></div><div class="banner-visual"><div class="glass-orb orb-a"></div><div class="glass-orb orb-b"></div><div class="banner-symbol">V</div><div class="banner-caption">BEYOND THE SCREEN</div></div></section>
+  </main>
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">V</span><span>VISTRA</span></a><span class="footer-tagline">See Beyond Reality.</span><span class="copyright">© 2026 VISTRA. AR demo concept.</span></footer>
+</div>
+
+@if (selectedProduct(); as product) {
+  <div class="modal-backdrop" (click)="closeProduct()">
+    <section class="product-modal" role="dialog" aria-modal="true" [attr.aria-label]="product.name" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeProduct()" aria-label="Close">×</button>
+      <div class="modal-image"><img [src]="product.image" [alt]="product.name"></div>
+      <div class="modal-details"><span class="product-category">{{ product.category }} / VISTRA EDIT</span><h2>{{ product.name }}</h2><strong class="modal-price">\${{ product.price | number:'1.0-0' }}</strong><p>{{ product.description }}</p>
+        <div class="detail-row"><span>Colour</span><strong>{{ product.color }}</strong></div><div class="detail-row"><span>Dimensions</span><strong>{{ product.dimensions }}</strong></div>
+        <button class="button button-primary add-button" (click)="addToBag(product)">Add to bag <span>↗</span></button>
+        <button class="ar-button" (click)="startAR(product)"><span>✧</span> View in my room <small>REAL AR</small></button>
+        <small class="compatibility-note">AR availability depends on your device and browser. Use a compatible mobile device.</small>
+      </div>
+    </section>
+  </div>
+}
+
+@if (arProduct(); as product) {
+  <div class="ar-backdrop">
+    <section class="ar-panel" role="dialog" aria-modal="true" aria-label="AR product viewer">
+      <header class="ar-header"><div><span class="ar-kicker">VISTRA IMMERSIVE</span><h2>Place it in your space.</h2></div><button class="modal-close" (click)="closeAR()" aria-label="Close AR viewer">×</button></header>
+      <div class="ar-viewer-wrap">
+        <model-viewer
+          [attr.src]="product.model"
+          [attr.poster]="product.poster"
+          alt="3D preview of selected furniture"
+          camera-controls
+          touch-action="pan-y"
+          shadow-intensity="1"
+          exposure="1"
+          environment-image="neutral"
+          ar
+          ar-modes="quick-look webxr scene-viewer"
+          ar-placement="floor"
+          ar-scale="auto"
+          loading="eager"
+          auto-rotate
+          (load)="onModelLoad()"
+          (error)="onModelError()">
+          <button slot="ar-button" class="model-ar-button">✧ View in your space</button>
+          <div slot="progress-bar" class="model-progress"><span></span></div>
+          <div slot="ar-prompt" class="ar-prompt">Move your phone slowly to scan the floor.</div>
+        </model-viewer>
+      </div>
+      <div class="ar-footer"><div class="ar-status"><span class="status-dot"></span>{{ arStatus() }}</div><p>{{ cameraPermissionHint() }}</p><div class="ar-instructions"><span>01 · Open AR Quick Look</span><span>02 · Point your camera at the floor</span><span>03 · Tap to place and move the chair</span></div><button class="ar-done" (click)="closeAR()">Close preview</button></div>
+    </section>
+  </div>
+}
+@if (toastMessage()) { <div class="toast"><span>✦</span>{{ toastMessage() }}</div> }
